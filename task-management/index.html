@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Daymark is a personal task management workspace.">
+  <title>Daymark · Task workspace</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <section class="welcome" id="welcome" hidden>
+    <div class="welcome-copy">
+      <a class="brand" href="/tasks/"><span class="mark" aria-hidden="true">✓</span> Daymark</a>
+      <div>
+        <h1>Make room for<br>your best work.</h1>
+        <p>Plan your day, track your progress, and keep every task in one place.</p>
+        <div class="welcome-actions">
+          <button class="primary" id="register">Create an account</button>
+          <button class="secondary" id="login">Sign in</button>
+        </div>
+        <button class="link-button" id="demo">Try with sample tasks <span aria-hidden="true">↗</span></button>
+        <p class="error" id="demo-error" role="alert" hidden></p>
+      </div>
+    </div>
+    <div class="welcome-art" aria-hidden="true">
+      <div class="art-board">
+        <div class="art-top"><span class="mark">✓</span> My tasks</div>
+        <div class="art-columns">
+          <div><b><i></i> To do</b><span>Outline the brief</span><span>Gather references</span></div>
+          <div><b><i></i> In progress</b><span>Build the prototype</span></div>
+          <div><b><i></i> Done</b><span>Set up workspace</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="workspace" id="workspace" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/tasks/"><span class="mark" aria-hidden="true">✓</span> Daymark</a>
+      <nav aria-label="Task filters">
+        <span class="nav-title">Workspace</span>
+        <button class="nav-item" data-filter="all"><span aria-hidden="true">▦</span> My tasks <b id="nav-count"></b></button>
+        <button class="nav-item" data-filter="today"><span aria-hidden="true">◷</span> Due today</button>
+        <button class="nav-item" data-filter="overdue"><span aria-hidden="true">◴</span> Overdue</button>
+        <button class="nav-item" data-filter="done"><span aria-hidden="true">✓</span> Completed</button>
+      </nav>
+      <div class="account">
+        <span class="avatar" id="avatar"></span>
+        <div><b id="user-name"></b><span id="user-email"></span></div>
+        <button class="icon-button" id="logout" aria-label="Sign out" title="Sign out">↪</button>
+      </div>
+    </aside>
+    <main class="content">
+      <header class="page-top">
+        <div><p class="current-date" id="current-date"></p><h1 id="page-title">My tasks</h1><p class="subtitle">Plan, prioritize, and track what needs to get done.</p></div>
+        <button class="primary" id="new-task"><span aria-hidden="true">＋</span> New task</button>
+      </header>
+      <section class="stats" aria-label="Task overview">
+        <div class="stat"><span class="stat-icon purple" aria-hidden="true">▦</span><div><b id="total-count">0</b><span>Total tasks</span></div></div>
+        <div class="stat"><span class="stat-icon amber" aria-hidden="true">◷</span><div><b id="doing-count">0</b><span>In progress</span></div></div>
+        <div class="stat"><span class="stat-icon green" aria-hidden="true">✓</span><div><b id="done-count">0</b><span>Completed</span></div></div>
+      </section>
+      <div class="toolbar">
+        <div class="view-switch" aria-label="View">
+          <button data-view="board" aria-pressed="true"><span aria-hidden="true">▥</span> Board</button>
+          <button data-view="list" aria-pressed="false"><span aria-hidden="true">☰</span> List</button>
+        </div>
+        <div class="tools">
+          <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" aria-label="Search tasks" placeholder="Search tasks"></label>
+          <select id="priority-filter" aria-label="Filter by priority"><option value="">All priorities</option><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option></select>
+        </div>
+      </div>
+      <p class="error" id="board-error" role="alert" hidden></p>
+      <div id="task-view"></div>
+    </main>
+  </div>
+  <dialog id="auth">
+    <form>
+      <div class="dialog-top"><h2 data-auth-title>Sign in</h2><button type="button" data-close class="icon-button" aria-label="Close">×</button></div>
+      <label hidden>Name<input name="name" maxlength="60" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+      <label>Password<input name="password" type="password" required maxlength="128"></label>
+      <p class="error" data-error role="alert" hidden></p>
+      <button type="submit" class="primary">Sign in</button>
+      <button type="button" class="link-button" data-auth-toggle></button>
+    </form>
+  </dialog>
+  <dialog id="editor">
+    <form>
+      <div class="dialog-top"><h2 id="editor-title">New task</h2><button type="button" data-close class="icon-button" aria-label="Close">×</button></div>
+      <label>Task name<input name="title" maxlength="100" required autofocus></label>
+      <label>Description<textarea name="description" rows="3" maxlength="1500"></textarea></label>
+      <div class="fields">
+        <label>Status<select name="status"><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option></select></label>
+        <label>Priority<select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+        <label>Due date<input name="due_date" type="date"></label>
+        <label>Label<input name="label" maxlength="35" placeholder="e.g. Design"></label>
+      </div>
+      <p class="error" data-error role="alert" hidden></p>
+      <div class="form-actions"><button type="button" id="delete-task" class="danger" hidden>Delete task</button><button type="submit" class="primary">Save task</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm-delete">
+    <form>
+      <div class="dialog-top"><h2>Delete this task?</h2><button type="button" data-close class="icon-button" aria-label="Close">×</button></div>
+      <p id="delete-name"></p><p class="error" data-error role="alert" hidden></p>
+      <div class="form-actions"><button type="button" data-close class="secondary">Cancel</button><button type="submit" class="danger solid">Delete</button></div>
+    </form>
+  </dialog>
+  <p class="sr-only" id="announcer" role="status"></p>
+</body>
+</html>
